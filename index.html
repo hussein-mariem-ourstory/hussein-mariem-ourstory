@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story ♡</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;
+background:#faf8f4;color:#514640;
+font-family:Georgia,serif;
+display:flex;justify-content:center;align-items:center;
+padding:25px 15px;
+}
+.card{
+width:100%;max-width:440px;
+background:#fffdf9;border:1px solid #eee5dc;
+border-radius:24px;padding:38px 20px;
+text-align:center;box-shadow:0 12px 40px #6b51400d;
+}
+.symbol{font-size:28px;color:#b58b83}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#aa8980;margin-top:22px}
+h1{font-size:42px;font-weight:normal;margin:12px 0;color:#715b53;direction:ltr}
+.names{font-size:17px;direction:ltr;margin:18px 0;color:#806c63}
+.heart{color:#b78383;font-size:23px;margin:20px}
+.date{font-size:27px;letter-spacing:3px;direction:ltr;color:#8d6d65}
+.time{font-family:Arial,sans-serif;font-size:14px;color:#a18b80;margin:12px 0 28px}
+.caption{font-family:Arial,sans-serif;font-size:15px;color:#927b72}
+.timer{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:8px;margin:22px 0;
+direction:rtl;
+}
+.unit{background:#f8f2ed;border-radius:13px;padding:15px 3px}
+.number{font-size:27px;color:#85675e;direction:ltr}
+.label{font-family:Arial,sans-serif;font-size:12px;color:#a38a7f;margin-top:8px}
+.total{font-family:Arial,sans-serif;font-size:13px;color:#a18a80;line-height:2.2}
+.quote{direction:ltr;font-size:18px;font-style:italic;color:#95776e;margin:28px 0 20px}
+.footer{font-family:Arial,sans-serif;font-size:11px;color:#b5a49b}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="symbol">✧♡</div>
+<div class="eyebrow">A LITTLE DATE, A BIG MEMORY</div>
+<h1>Our Story</h1>
+<div class="names">Hussein &amp; Mariam · Since 19 September ♡</div>
+<div class="heart">♥</div>
+<div class="date">19 · 09 · 2026</div>
+<div class="time">السبت — الساعة 5:45 مساءً</div>
+<div class="caption">عدّى من أول يوم اتعرفنا فيه</div>
+
+<div class="timer">
+<div class="unit"><div class="number" id="months">0</div><div class="label">شهر</div></div>
+<div class="unit"><div class="number" id="days">00</div><div class="label">يوم</div></div>
+<div class="unit"><div class="number" id="hours">00</div><div class="label">ساعة</div></div>
+<div class="unit"><div class="number" id="minutes">00</div><div class="label">دقيقة</div></div>
+</div>
+
+<div class="unit" style="max-width:110px;margin:auto">
+<div class="number" id="seconds">00</div>
+<div class="label">ثانية</div>
+</div>
+
+<div class="total" style="margin-top:20px">
+<div id="totalHours">0 إجمالي الساعات</div>
+<div id="totalMinutes">0 إجمالي الدقايق</div>
+<div id="totalSeconds">0 إجمالي الثواني</div>
+</div>
+
+<div class="quote">“Some moments become forever.”</div>
+<div class="footer">عداد مباشر بيتحدّث كل ثانية · بتوقيت جهازك المحلي</div>
+</main>
+
+<script>
+const start = new Date(2026, 8, 19, 17, 45, 0);
+
+function update(){
+ const now = new Date();
+ let diff = Math.max(0, now - start);
+
+ let months = 0;
+ let cursor = new Date(start);
+
+ while(true){
+  let next = new Date(cursor);
+  next.setMonth(next.getMonth()+1);
+  if(next > now) break;
+  cursor = next;
+  months++;
+ }
+
+ let rest = Math.max(0, now - cursor);
+ const day = Math.floor(rest / 86400000);
+ rest %= 86400000;
+ const hour = Math.floor(rest / 3600000);
+ rest %= 3600000;
+ const minute = Math.floor(rest / 60000);
+ const second = Math.floor((rest % 60000) / 1000);
+
+ document.getElementById('months').textContent = months;
+ document.getElementById('days').textContent = String(day).padStart(2,'0');
+ document.getElementById('hours').textContent = String(hour).padStart(2,'0');
+ document.getElementById('minutes').textContent = String(minute).padStart(2,'0');
+ document.getElementById('seconds').textContent = String(second).padStart(2,'0');
+
+ document.getElementById('totalHours').textContent =
+ Math.floor(diff/3600000).toLocaleString('en-US')+' إجمالي الساعات';
+ document.getElementById('totalMinutes').textContent =
+ Math.floor(diff/60000).toLocaleString('en-US')+' إجمالي الدقايق';
+ document.getElementById('totalSeconds').textContent =
+ Math.floor(diff/1000).toLocaleString('en-US')+' إجمالي الثواني';
+}
+update();
+setInterval(update,1000);
+</script>
+</body>
+</html>
